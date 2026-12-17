@@ -1,0 +1,7 @@
+{
+ "weight_cpu": 0.5,
+ "block_threshold": 0.5192583588565874,
+ "flag_threshold": 0.10057492317403284,
+ "strict_block_threshold": 0.9237542925000908,
+ "policy": "blend of CPU firewall and DistilRoBERTa; thresholds from validation FPR 1% / 5% / 0.1%"
+}

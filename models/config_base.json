@@ -1,0 +1,8 @@
+{
+ "block_threshold": 0.6030998522242572,
+ "flag_threshold": 0.1657857034518083,
+ "strict_block_threshold": 0.9930844912544652,
+ "block_policy": "FPR<=1% on validation benign",
+ "flag_policy": "FPR<=5% on validation benign",
+ "strict_block_policy": "FPR<=0.1% on validation benign (recommended when false blocks are costly)"
+}
