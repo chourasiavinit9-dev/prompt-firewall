@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+scikit-learn>=1.4
+lightgbm
+joblib
+pyarrow
+matplotlib
+fastapi
+uvicorn
+pytest
+# optional, only for scripts/download_hf.py
+datasets
+
+# optional transformer layer (see colab/transformer_addon.ipynb); the firewall runs without these
+# torch
+# transformers
