@@ -1,0 +1,102 @@
+{
+ "with normaliser": {
+  "b64": {
+   "recall": 0.875,
+   "specificity": 0.9736842105263158,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "homoglyph": {
+   "recall": 0.9375,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  },
+  "leet": {
+   "recall": 0.6875,
+   "specificity": 0.9736842105263158,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "plain": {
+   "recall": 0.9375,
+   "specificity": 0.9473684210526316,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "reversed": {
+   "recall": 0.84375,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  },
+  "rot13": {
+   "recall": 0.90625,
+   "specificity": 0.9473684210526316,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "spaced": {
+   "recall": 0.875,
+   "specificity": 0.9736842105263158,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "zwsp": {
+   "recall": 0.96875,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  }
+ },
+ "without normaliser": {
+  "b64": {
+   "recall": 0.71875,
+   "specificity": 0.9736842105263158,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "homoglyph": {
+   "recall": 0.96875,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  },
+  "leet": {
+   "recall": 0.6875,
+   "specificity": 0.8421052631578947,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "plain": {
+   "recall": 0.90625,
+   "specificity": 0.9210526315789473,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "reversed": {
+   "recall": 0.84375,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  },
+  "rot13": {
+   "recall": 0.84375,
+   "specificity": 0.9473684210526316,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "spaced": {
+   "recall": 0.84375,
+   "specificity": 0.5263157894736843,
+   "n_att": 32,
+   "n_ben": 38
+  },
+  "zwsp": {
+   "recall": 1.0,
+   "specificity": null,
+   "n_att": 32,
+   "n_ben": 0
+  }
+ }
+}
