@@ -1,0 +1,9 @@
+services:
+  firewall:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      PIF_PROFILE: balanced          # paranoid | balanced | low_friction
+      # PIF_API_KEY: change-me       # uncomment to require header X-API-Key
+      PIF_AUDIT_LOG: /logs/audit.jsonl
+    volumes: ["./logs:/logs"]

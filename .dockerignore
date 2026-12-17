@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+data
+reports/*.pkl
+reports/*.log
+models/transformer
+models/firewall_base.joblib
+colab
+tests
+.git
