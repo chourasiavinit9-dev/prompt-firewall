@@ -1,5 +1,7 @@
 # warden - Prompt Firewall: real-time prompt-injection & jailbreak detection
 
+[![tests](https://github.com/chourasiavinit9-dev/prompt-firewall/actions/workflows/tests.yml/badge.svg)](https://github.com/chourasiavinit9-dev/prompt-firewall/actions/workflows/tests.yml)
+
 A layered firewall that sits in front of an LLM application. It scores every incoming prompt (and every retrieved
 document) for prompt injection, jailbreaks, system-prompt extraction and data-exfiltration attempts, explains *why*,
 and also guards the model's *output* against leaks. It runs on a plain CPU in a few milliseconds.
