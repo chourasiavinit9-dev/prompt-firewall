@@ -5,6 +5,8 @@ What attackers try against the firewall, and how it is mapped to OWASP LLM Top 1
 ## Controls in the code
 | Control | Where | Test |
 |---|---|---|
+| Security headers on every response: `Content-Security-Policy` (`default-src 'self'`, `connect-src 'self'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` | `app/server.py` `add_security_headers` | `test_security_headers.py` |
+| Errors never return internal exception text: invalid profile -> fixed 422 message; upstream LLM failure -> `upstream LLM request failed`; failed assessment -> generic message; details go to the server log | `app/server.py`, `app/assess_service.py` | `test_security_headers.py` |
 | Optional API key (`PIF_API_KEY`), compared in constant time (`hmac.compare_digest`) | `app/server.py` `auth` | `test_usability.py::test_api_key_size_limit_and_stats` |
 | Input size limit (`PIF_MAX_CHARS`, default 200,000) -> HTTP 413 | `app/server.py` `_scan` | same test |
 | Audit log stores a SHA-256 prefix, length, decision and rule names, **never the prompt text** | `app/server.py` `_record`, `app/guard.py` | - |
@@ -17,8 +19,7 @@ What attackers try against the firewall, and how it is mapped to OWASP LLM Top 1
 | Headers and API keys typed into the Assess tab are used for that run only; the job record keeps just the target URL | `app/assess_service.py` `start` | - |
 
 ## Known gaps
-- The dashboard sends no security headers (no Content-Security-Policy, X-Frame-Options or Referrer-Policy).
 - With no `PIF_API_KEY` set, the scan API is open to anyone who can reach the port; run it on localhost or set a key.
-- Two error paths return internal error text: a `ValueError` from `Firewall.scan` becomes HTTP 422 with its message, and a failed assessment job reports the exception type and first 200 characters.
+- The Content-Security-Policy allows inline scripts and styles (`'unsafe-inline'`), because the dashboard is a single self-contained HTML file.
 - No rate limit beyond the probing alert.
 - The firewall is one layer of defence: it should never be the only control in front of a tool-using agent (see [`MODEL_CARD.md`](MODEL_CARD.md)).

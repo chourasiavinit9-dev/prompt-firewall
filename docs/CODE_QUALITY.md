@@ -1,17 +1,17 @@
 # Code quality
 
-Measured on 18 Dec 2026 over the tracked Python in `app/` and `src/` (tests excluded).
+Measured on 18 Dec 2026 (after removing unused imports) over the tracked Python in `app/` and `src/` (tests excluded).
 
 | Measure | Value | How it was measured |
 |---|---|---|
 | Source files | 35 | `git ls-files 'app/*.py' 'app/**/*.py' 'src/*.py'` |
-| Lines of source | 2,463 | `wc -l` on those files |
-| Largest file | `src/synth.py`, 418 lines (data generator); runtime largest is `app/server.py`, 205 | `wc -l` |
-| Functions | 136, median 6.5 lines | Python `ast` |
+| Lines of source | 2,484 | `wc -l` on those files |
+| Largest file | `src/synth.py`, 418 lines (data generator); runtime largest is `app/server.py`, 225 | `wc -l` |
+| Functions | 137, median 7 lines | Python `ast` |
 | Functions over 25 lines | 4 (over 60: 1) | Python `ast` |
 | Longest function | `src/synth.py` `gen`, 135 lines (seeded template generator) | Python `ast` |
-| Lint findings, core error rules | 17: 16 unused imports, 1 unused variable; no syntax or undefined-name errors | `ruff check --isolated --select E9,F app src tests` |
-| Tests | 42 passing | [`TESTING.md`](TESTING.md) |
+| Lint findings, core error rules | 1: an unused variable in `src/synth.py` (left so the seeded dataset stays byte-identical); 16 unused imports were removed | `ruff check --isolated --select E9,F app src tests` |
+| Tests | 43 passing locally; CI on every push | [`TESTING.md`](TESTING.md) |
 
 ## Structure
 - **Offline vs runtime split:** `src/` builds data and trains; `app/` serves. The runtime imports only the model, rules, normaliser and segment modules from `src/`.
@@ -21,7 +21,6 @@ Measured on 18 Dec 2026 over the tracked Python in `app/` and `src/` (tests excl
 - **Reproducibility:** seeded generator and splits, `run_all.sh` rebuilds everything, the blind set is md5-checked before scoring.
 
 ## Known gaps
-- No linter or formatter is configured in the repo and there is no CI.
+- No linter or formatter is enforced in CI (ruff was run by hand).
 - No type checking (few type hints).
 - `src/synth.py` `gen` (135 lines) should be split per attack family; it was left as is so the seeded dataset stays byte-identical.
-- 16 unused imports remain (listed by the ruff command above).

@@ -22,7 +22,7 @@ user prompt / retrieved document / tool output
 | `models/` | Trained detector (`firewall_hf.joblib`, 5.3 MB) and thresholds (`config_*.json`) | loaded by `app/firewall.py` |
 | `data/` | Packed dataset, novel eval set, md5-frozen blind set | `scripts/restore_dataset.sh` |
 | `reports/` | Measured results: `RESULTS.md`, `summary.json`, figures | written by `src/report.py` |
-| `tests/` | 42 pytest tests (see [`TESTING.md`](TESTING.md)) | `python -m pytest -q tests` |
+| `tests/` | 43 pytest tests (see [`TESTING.md`](TESTING.md)) | `python -m pytest -q tests` |
 
 ## Offline pipeline (`run_all.sh`)
 `src/build_data.py` (merge, dedupe, group split, decontaminate) -> `src/clean.py` (label-noise audit, training rows only) -> `src/train.py` (fit, out-of-fold stacking) -> `src/report.py` (metrics, CIs, figures, thresholds) -> `src/obf_eval.py`, `src/eval_blind.py`, `src/needle.py` (robustness, blind set, long-document red-team).

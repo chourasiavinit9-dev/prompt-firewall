@@ -2,7 +2,7 @@
 
 ## The night before
 - [ ] Repo created on GitHub, pushed in several commits, set to the visibility the organisers require. Open the repo page in a private window and check the README renders and the figures show.
-- [ ] Fresh clone in a new folder: `pip install -r requirements.txt`, `bash scripts/restore_dataset.sh`, `python -m pytest -q tests` (all should pass; 42 with torch installed), `uvicorn app.server:app --port 8000`.
+- [ ] Fresh clone in a new folder: `pip install -r requirements.txt`, `bash scripts/restore_dataset.sh`, `python -m pytest -q tests` (all should pass; 43 with torch installed, 41 passed + 1 skipped without), `uvicorn app.server:app --port 8000`.
 - [ ] Record a 3-minute backup screen capture of the demo (below) in case the live run fails.
 - [ ] Read `docs/PITCH.md` aloud once with a timer. Cut anything that goes past 8:00.
 
