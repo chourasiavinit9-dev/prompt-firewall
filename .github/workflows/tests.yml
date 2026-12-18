@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies (CPU only, no torch)
+        run: pip install -r requirements.txt
+
+      - name: Restore the processed dataset used by tests/test_data.py
+        run: bash scripts/restore_dataset.sh
+
+      - name: Run tests
+        run: python -m pytest -q tests
