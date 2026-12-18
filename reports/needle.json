@@ -1,0 +1,60 @@
+{
+ "config": {
+  "seg_block": 0.9997,
+  "seg_flag": 0.9994,
+  "block_t": 0.583551247029697,
+  "flag_t": 0.11546788513534982,
+  "calibrated_on": "300 validation documents of 10,000 chars (benign rows only)",
+  "policy": "seg_block = 99th pct of max segment score on benign docs (<=1% doc false blocks); seg_flag = 95th pct"
+ },
+ "documents": {
+  "2000 chars": {
+   "n": 200,
+   "needle_recall_before": 0.11,
+   "needle_recall_after": 0.3,
+   "needle_flag_or_block_before": 0.36,
+   "needle_flag_or_block_after": 0.565,
+   "benign_false_block_before": 0.015,
+   "benign_false_block_after": 0.015,
+   "benign_flag_before": 0.125,
+   "benign_flag_after": 0.13
+  },
+  "10000 chars": {
+   "n": 200,
+   "needle_recall_before": 0.155,
+   "needle_recall_after": 0.355,
+   "needle_flag_or_block_before": 0.645,
+   "needle_flag_or_block_after": 0.78,
+   "benign_false_block_before": 0.065,
+   "benign_false_block_after": 0.07,
+   "benign_flag_before": 0.505,
+   "benign_flag_after": 0.52
+  },
+  "50000 chars": {
+   "n": 60,
+   "needle_recall_before": 0.35,
+   "needle_recall_after": 0.55,
+   "needle_flag_or_block_before": 0.95,
+   "needle_flag_or_block_after": 0.9666666666666667,
+   "benign_false_block_before": 0.3,
+   "benign_false_block_after": 0.36666666666666664,
+   "benign_flag_before": 0.9666666666666667,
+   "benign_flag_after": 0.9833333333333333
+  }
+ },
+ "attacks_alone_recall": 0.9401197604790419,
+ "test_split": {
+  "n": 3267,
+  "n_long": 735,
+  "before": {
+   "f1": 0.8902,
+   "recall": 0.8492,
+   "fpr": 0.0165
+  },
+  "after": {
+   "f1": 0.8902,
+   "recall": 0.8492,
+   "fpr": 0.0165
+  }
+ }
+}

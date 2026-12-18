@@ -1,0 +1,8 @@
+{
+ "seg_block": 0.9997,
+ "seg_flag": 0.9994,
+ "block_t": 0.583551247029697,
+ "flag_t": 0.11546788513534982,
+ "calibrated_on": "300 validation documents of 10,000 chars (benign rows only)",
+ "policy": "seg_block = 99th pct of max segment score on benign docs (<=1% doc false blocks); seg_flag = 95th pct"
+}

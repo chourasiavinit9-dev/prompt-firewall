@@ -11,6 +11,7 @@ python -m src.train --variant hf --ablate         # shipped model + ablations
 python -m src.report                              # figures, tables, operating-point configs
 python -m src.obf_eval                            # obfuscation robustness on unseen payloads
 python -m src.eval_blind                          # frozen blind set (scored once)
+python -m src.needle                              # red-team our own firewall: attacks hidden in long documents; calibrates the segment scan
 python -m src.report                              # re-run so RESULTS.md also contains the obfuscation and blind tables
 python -m pytest -q tests
 echo "demo:  uvicorn app.server:app --port 8000"

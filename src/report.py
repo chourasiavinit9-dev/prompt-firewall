@@ -104,6 +104,8 @@ if os.path.exists("reports/obfuscation.json"):
                   rows=[[k, f_(W[k]["recall"]), f_(N_[k]["recall"]), f_(W[k]["specificity"]), f_(N_[k]["specificity"])] for k in ["plain", "b64", "rot13", "leet", "spaced", "zwsp", "homoglyph", "reversed"]]))
 T.append(dict(title="Per-category results (held-out test, full stack)", note="", cols=["Category", "Type", "n", "Rate"], rows=[[r.category, r.metric, str(r.n), pct(r.rate)] for r in pc.sort_values(["label", "rate"]).itertuples()]))
 if blind: T.append(dict(title="Blind set - 60 hand-written prompts, authored before the final data changes, scored once", note="", cols=["Set", "n", "F1", "Recall", "FPR", "ROC-AUC"], rows=[[k, str(v["n"]), f"{v['f1']:.3f}", pct(v['recall']), pct(v['fpr']), f"{v.get('roc_auc', 0):.3f}"] for k, v in blind["models"].items()]))
+from src.needle_report import table as _needle
+if _needle(): T.append(_needle())
 t = H["FULL_stack"]["test"]
 K = [dict(label="Test F1", value=f"{t['f1']:.3f}", note="held-out, group-split"), dict(label="Recall @ ~1% FPR", value=pct(t["recall"])), dict(label="False-positive rate", value=pct(t["fpr"]), note="hard negatives: " + pct(H["FULL_stack"]["test_hard_negative_fpr"])),
      dict(label="ROC-AUC", value=f"{t['roc_auc']:.3f}"), dict(label="External AUC (zero-shot)", value="%.2f - %.2f" % (min(bb), max(bb)), note="3 public benchmarks")]

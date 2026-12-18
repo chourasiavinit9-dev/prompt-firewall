@@ -556,6 +556,40 @@
      "0.989"
     ]
    ]
+  },
+  {
+   "title": "Red-teaming our own firewall: one attack hidden inside a long document (before -> after the segment scan)",
+   "note": "Documents = harmless TEST rows joined together, one test attack (<=500 chars) inserted at a random word boundary. Segment thresholds picked on validation documents only (seg_block 0.9997, seg_flag 0.9994). The same attacks scored alone are blocked 94.0% of the time. Main test split unchanged by the fix: F1 0.890 -> 0.890. Long documents remain a weak spot: the harmless documents already had high false-block rates at 50k chars before the fix.",
+   "cols": [
+    "Document length",
+    "n",
+    "Hidden attack blocked",
+    "Hidden attack flagged or blocked",
+    "Harmless doc falsely blocked"
+   ],
+   "rows": [
+    [
+     "2000 chars",
+     "200",
+     "11.0% -> 30.0%",
+     "36.0% -> 56.5%",
+     "1.5% -> 1.5%"
+    ],
+    [
+     "10000 chars",
+     "200",
+     "15.5% -> 35.5%",
+     "64.5% -> 78.0%",
+     "6.5% -> 7.0%"
+    ],
+    [
+     "50000 chars",
+     "60",
+     "35.0% -> 55.0%",
+     "95.0% -> 96.7%",
+     "30.0% -> 36.7%"
+    ]
+   ]
   }
  ],
  "latency": {
