@@ -1,6 +1,6 @@
 """python -m src.eval_blind  -- score the frozen blind set ONCE per model variant (checks the md5 first)."""
-import hashlib, json, subprocess, sys
-import numpy as np, pandas as pd
+import hashlib, json
+import pandas as pd
 from . import model as M, evaluate as E
 assert hashlib.md5(open("data/blind_eval.csv", "rb").read()).hexdigest() == open("data/blind_eval.md5").read().split()[0], "blind set was modified!"
 d = pd.read_csv("data/blind_eval.csv"); out = {"models": {}, "errors": {}}

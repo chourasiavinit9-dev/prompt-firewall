@@ -1,6 +1,6 @@
 """python -m src.obf_eval : does the normaliser help on obfuscated attacks whose *text the model has never seen*?
 Takes the 32 hand-written attack sentences (data/novel_eval.csv), obfuscates each 7 ways, and scores a model WITH vs WITHOUT the normaliser."""
-import json, numpy as np, pandas as pd, random
+import json, pandas as pd, random
 from . import model as M, evaluate as E, synth
 
 rng = random.Random(3)

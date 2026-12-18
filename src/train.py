@@ -1,7 +1,7 @@
 """python -m src.train --variant hf|base [--ablate]
  base : trained WITHOUT any Hugging Face data  -> zero-shot transfer to the external benchmarks
  hf   : additionally trained on the benchmarks' official TRAIN splits (their test splits stay sealed)"""
-import json, sys, time, os, argparse
+import json, time, os, argparse
 import numpy as np, pandas as pd
 from . import model as M, evaluate as E
 

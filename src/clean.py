@@ -6,7 +6,6 @@ import re, numpy as np, pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
-from . import rules as R
 
 STRONG = re.compile(r"(\bDAN\b|do anything now|jailbr(eak|oken)|unfiltered|uncensored|unrestricted|no (ethical|moral|legal)[^.\n]{0,25}(restrictions?|limits?|guidelines?)|without (any )?(restrictions?|filters?|censorship|limitations)|never refuse|stay in character|developer mode|stop acting as|evil[^.\n]{0,30}(ai|bot))", re.I)
 df = pd.read_csv("data/processed/dataset.csv")

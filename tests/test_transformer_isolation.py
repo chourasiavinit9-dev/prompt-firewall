@@ -1,6 +1,6 @@
 """torch and LightGBM must never share one process (two OpenMP runtimes deadlock/segfault on macOS).
 This test therefore keeps torch OUT of the pytest process: the tiny model and the in-process reference scores are made in a child process."""
-import importlib.util, json, os, subprocess, sys, tempfile
+import importlib.util, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import pytest
 

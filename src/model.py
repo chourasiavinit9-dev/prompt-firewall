@@ -1,6 +1,6 @@
 """Layered detector: normaliser -> rules -> (word TF-IDF LR, char TF-IDF LR) -> LightGBM meta-model."""
-import re, time, math
-import numpy as np, scipy.sparse as sp, joblib
+import re, math
+import numpy as np, joblib
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold

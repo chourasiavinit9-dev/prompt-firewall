@@ -1,5 +1,5 @@
 import numpy as np, pandas as pd
-from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_fscore_support, roc_curve
+from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve
 
 def pick_threshold(y, p, max_fpr=0.01):
     """smallest threshold whose FPR on the (validation) benign samples is <= max_fpr"""

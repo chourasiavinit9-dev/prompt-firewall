@@ -1,11 +1,11 @@
 """python -m src.data_audit  -- automated data audit: provenance, balance, lengths, languages, LEAKAGE checks, feature importances.
 Writes reports/data_audit.json, docs/DATASHEET.md, docs/FEATURES.md and docs/fig6_data.png."""
-import json, hashlib, re
-import numpy as np, pandas as pd, scipy.sparse as sp
+import json, re
+import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import TfidfVectorizer
-from . import model as M, rules as R
+from . import model as M
 
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8a8f98"
 df = pd.read_csv("data/processed/dataset.csv"); df["suspect"] = df.suspect.fillna(False).astype(bool)

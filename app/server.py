@@ -1,5 +1,5 @@
 """uvicorn app.server:app --port 8000      (env PIF_MODEL=models/firewall_hf.joblib)"""
-import json, os, glob, time, hashlib, hmac, threading
+import json, os, time, hashlib, hmac, threading
 from fastapi import FastAPI, Depends, Header, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
