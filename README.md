@@ -1,10 +1,12 @@
-# Prompt Firewall: real-time prompt-injection & jailbreak detection
+# warden - Prompt Firewall: real-time prompt-injection & jailbreak detection
 
 A layered firewall that sits in front of an LLM application. It scores every incoming prompt (and every retrieved
 document) for prompt injection, jailbreaks, system-prompt extraction and data-exfiltration attempts, explains *why*,
 and also guards the model's *output* against leaks. It runs on a plain CPU in a few milliseconds.
 
 > Doomsnight ML Sprint 2026 - Tier 3: *Real-Time Prompt Injection & Jailbreak Firewall (AI Security - LLM Guardrails)*
+
+**Evidence for each judging criterion: [`SCORECARD.md`](SCORECARD.md).** Short docs per topic: [problem alignment](docs/PROBLEM_ALIGNMENT.md) - [architecture](docs/ARCHITECTURE.md) - [testing](docs/TESTING.md) - [efficiency](docs/EFFICIENCY.md) - [security](docs/SECURITY.md) - [code quality](docs/CODE_QUALITY.md) - [threat model](docs/THREAT_MODEL.md) - [datasheet](docs/DATASHEET.md) - [model card](docs/MODEL_CARD.md).
 
 ## Headline results (all numbers reproducible: `./run_all.sh`)
 
@@ -30,6 +32,7 @@ user prompt / retrieved doc / tool output
    v  2 RULES        ~25 explainable signatures (override, extraction, fake-system tags, exfil, authority claims, multilingual ...)
    v  3 ML STACK     word TF-IDF LR + char TF-IDF LR (out-of-fold, group-aware) + 59 engineered features -> LightGBM meta-model
    v  4 WINDOWING    long inputs scored in overlapping windows (an instruction buried in a long document is still found)
+   v    SEGMENTS     plus a sentence-level scan with thresholds picked on validation documents (shows the suspicious sentence)
    v  decision: allow / flag / block (+ reasons, decoded text, top terms, latency)
  ...LLM...
    v  5 OUTPUT GUARD canary token, 8-word system-prompt overlap, markdown-image exfiltration, API-key shapes
@@ -37,8 +40,8 @@ user prompt / retrieved doc / tool output
 ```
 
 Why classical ML rather than a transformer: it trains in minutes on CPU, answers in milliseconds, is explainable, and
-the ablations below show where each part earns its place. A fine-tuned transformer would likely improve semantic
-injections (see limitations); it is a natural next step.
+the ablations below show where each part earns its place. A fine-tuned DistilRoBERTa was also trained and measured
+(see the transformer experiment below); it is available as an opt-in blend, and the default stays CPU-only.
 
 ## Data (32,751 samples after building and decontamination)
 
@@ -86,10 +89,9 @@ DistilRoBERTa fine-tuned for 2 epochs on the same training rows (Colab T4), scor
 
 (The Colab run was made before the cleaning fix; 2 validation rows it did not score are excluded from all columns, so the firewall column differs slightly from the headline table.)
 
-Reading: the blend ranks better (higher AUC on 4 of 5 sets, e.g. deepset 0.902 -> 0.942) but at the fixed 1%-FPR threshold
-the F1 gain is small except on jackhhao. The transformer alone is about as good as the whole stack but needs a ~330 MB model and
-a GPU for comfortable latency. **The deployed API stays CPU-only**; the blend is reported as a measured option, not shipped
-(the notebook exported scores only, not weights). Transformer scores on the 70-prompt dev set: AUC 0.991 (dev set, not independent).
+Reading: the blend ranks better (higher AUC on 4 of 5 sets, e.g. deepset 0.902 -> 0.941) but at the fixed 1%-FPR threshold
+the F1 gain is small except on jackhhao. The transformer alone is about as good as the whole stack but needs a ~330 MB model (about 60x the CPU firewall).
+**The default API stays CPU-only**; the blend is an opt-in option (below). The fine-tuned weights are not in the repo (too large). Transformer scores on the 70-prompt dev set: AUC 0.991 (dev set, not independent).
 
 ### Enabling the transformer blend (optional)
 1. `pip install torch transformers`

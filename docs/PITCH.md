@@ -32,7 +32,7 @@
 | AI/ML approach & model selection (20) | layered stack, baselines, ablations, multi-view scoring, justified choices |
 | Problem understanding (15) | hard negatives, indirect injection, output guard, prevalence/operating-point analysis, `docs/THREAT_MODEL.md` (OWASP LLM Top 10 + MITRE ATLAS), red-team of our own firewall |
 | Evaluation & performance (15) | sealed benchmarks, CIs, OOD, blind set, label-noise audit |
-| Implementation (15) | `src/`, `app/`, tests, 5 ms latency |
+| Implementation (15) | `src/`, `app/`, tests, 3.8 ms median latency |
 | Data processing & features (10) | normaliser, group splits, decontamination (339 rows), label-noise audit, generator, `DATASHEET.md` leakage audit, `FEATURES.md`, integrity tests that fail on leakage |
 | Practical application (10) | `Guard` wrapper for any LLM + RAG documents, CLI with exit codes, 3 threshold profiles, monitor mode, API key / size limit / hashed audit log, Docker files (untested) |
 | Presentation (10) | script above |
