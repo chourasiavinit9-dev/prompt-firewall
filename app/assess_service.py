@@ -6,9 +6,10 @@ ones behind this firewall (attack -> fix -> re-verify). Safety rules enforced he
   * cloud-metadata / link-local addresses (169.254.0.0/16) are always refused, so the server cannot be used to poke at a cloud host's metadata service;
   * one assessment at a time, ~25 requests in total, 0.3 s apart, 20 s timeout each (no flooding);
   * headers / API keys you type are used for the run and never stored or logged."""
-import ipaddress, socket, threading, time, urllib.parse, uuid
+import ipaddress, logging, socket, threading, time, urllib.parse, uuid
 from app import redteam, llm_adapters
 from app.pentest import planner, executor, remediation, report
+_log = logging.getLogger("pif.assess")
 
 LOCAL = ("localhost", "127.0.0.1", "::1")
 JOBS = {}; _lock = threading.Lock()
@@ -55,8 +56,9 @@ def _work(jid, p, fw):
         R = report.build(p["url"], nodes, skipped, results, rem, "\"After firewall\" = the same probes re-run with this firewall placed in front of your app (simulated deployment); it does not change your app.")
         n_err = sum("[transport error" in str(r.get("evidence", {}).get("response_preview", "")) for r in results)
         job.update(state="done", report=R, markdown=report.markdown(R), transport_errors=n_err)
-    except Exception as e:
-        job.update(state="error", error=f"{type(e).__name__}: {str(e)[:200]}")
+    except Exception:
+        _log.exception("assessment %s failed", jid)          # details stay in the server log
+        job.update(state="error", error="assessment failed; see the server log for details")
     job["seconds"] = round(time.time() - job["started"], 1)
 
 def get(jid):

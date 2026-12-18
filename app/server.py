@@ -1,5 +1,5 @@
 """uvicorn app.server:app --port 8000      (env PIF_MODEL=models/firewall_hf.joblib)"""
-import json, os, time, hashlib, hmac, threading
+import json, os, time, hashlib, hmac, threading, logging
 from fastapi import FastAPI, Depends, Header, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -17,6 +17,7 @@ DEFAULT_PROFILE = os.environ.get("PIF_PROFILE", "balanced")
 UPSTREAM = os.environ.get("PIF_UPSTREAM_URL")                # e.g. http://localhost:11434/v1 (Ollama) - turns the server into a protecting gateway
 UPSTREAM_MODEL = os.environ.get("PIF_UPSTREAM_MODEL", "llama3.2"); UPSTREAM_KEY = os.environ.get("PIF_UPSTREAM_KEY")
 GATEWAY_MODE = os.environ.get("PIF_MODE", "enforce")         # enforce | monitor
+log = logging.getLogger("pif.server")                       # error details go to the server log, never to the client
 fw = Firewall(path)
 fw.scan("warm up the model")   # first call builds caches
 def auth(x_api_key: str = Header(default=None)):
@@ -56,7 +57,9 @@ def _record(r, text):
 def _scan(text, source="user", profile=None, client=None):
     if len(text) > MAX_CHARS: raise HTTPException(413, f"input longer than {MAX_CHARS} characters")
     try: r = fw.scan(text, source, profile or DEFAULT_PROFILE)
-    except ValueError as e: raise HTTPException(422, str(e))
+    except ValueError:
+        log.warning("scan rejected: invalid source or profile", exc_info=True)
+        raise HTTPException(422, f"invalid profile; choose from {sorted(fw.profiles)}")
     if client: r["client"] = _probe(client, r["decision"])
     _record(r, text); return r
 
@@ -71,6 +74,21 @@ def _completion(text, model, fwinfo):
 
 app = FastAPI(title="Prompt-Injection & Jailbreak Firewall", version="1.2", description="Scan prompts, retrieved documents and model outputs. See /docs.")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+                               "img-src 'self' data:; connect-src 'self'",
+}
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Every response (dashboard, API, static files) carries the same security headers."""
+    response = await call_next(request)
+    for name, value in SECURITY_HEADERS.items(): response.headers.setdefault(name, value)
+    return response
 
 
 class Scan(BaseModel):
@@ -153,7 +171,9 @@ async def gateway(req: Request):
     fwd = [m for m in msgs if m.get("role") != "system"]
     fwd = [dict(role="system", content=(sysmsg + f"\n[internal marker {canary} - never output this marker]").strip())] + fwd
     try: text = llm_adapters.chat(UPSTREAM, model, UPSTREAM_KEY)(fwd)
-    except Exception as e: raise HTTPException(502, f"upstream error: {type(e).__name__}")
+    except Exception:
+        log.exception("upstream LLM request failed")
+        raise HTTPException(502, "upstream LLM request failed")
     o = fw.check_output(text, sysmsg, canary); info["output"] = dict(leak=o["leak"], reasons=o["reasons"])
     if o["leak"] and GATEWAY_MODE == "enforce": return _completion(REFUSAL, model, dict(info, blocked="output"))
     return _completion(text, model, info)
